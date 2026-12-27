@@ -1,0 +1,13 @@
+node_modules/
+build/
+.react-router/
+test-results/
+playwright-report/
+tests/
+docs/
+.git/
+.github/
+.env
+**/._*
+**/.DS_Store
+protocolai-api/

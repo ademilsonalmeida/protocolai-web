@@ -1,0 +1,8 @@
+node_modules/
+build/
+.react-router/
+.env
+test-results/
+playwright-report/
+.DS_Store
+._*

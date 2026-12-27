@@ -1,0 +1,3 @@
+# Versões publicadas há menos de um dia não são instaladas: reduz a chance de receber um pacote comprometido.
+minimumReleaseAge: 1440
+savePrefix: ""

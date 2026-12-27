@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
+
+/* As cores vêm do bloco de atendimento em vias: folha branca, via amarela e carimbo vermelho. */
+@theme {
+  --color-*: initial;
+  --color-desk: light-dark(#eef1f7, #0f1424);
+  --color-sheet: light-dark(#ffffff, #182036);
+  --color-ink: light-dark(#17203d, #e8ecf8);
+  --color-muted: light-dark(#4f5a79, #a8b2cf);
+  --color-line: light-dark(#ccd4e6, #35415f);
+  --color-edge: light-dark(#7482a6, #7c8cb8);
+  --color-pen: light-dark(#1f47b4, #a3bbff);
+  --color-pen-strong: light-dark(#17368c, #c6d5ff);
+  --color-on-pen: light-dark(#ffffff, #0f1424);
+  --color-canary: light-dark(#ffefad, #453a10);
+  --color-canary-ink: light-dark(#5a4200, #ffe28f);
+  --color-stamp: light-dark(#fde3e0, #4a1c1a);
+  --color-stamp-ink: light-dark(#a3211a, #ffaca4);
+  --color-stamp-solid: light-dark(#b3261e, #ff9d94);
+  --color-leaf: light-dark(#dbf2e5, #143b2b);
+  --color-leaf-ink: light-dark(#125a3e, #8fe3bb);
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-desk font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-pen;
+  }
+}
+
+/* Picote entre o canhoto e a folha. */
+@utility perforation {
+  height: 1px;
+  background-image: linear-gradient(to right, var(--color-edge) 55%, transparent 55%);
+  background-size: 10px 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pending-bar {
+    animation: pending 1.1s ease-in-out infinite;
+  }
+}
+
+@keyframes pending {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@utility link {
+  @apply font-semibold text-pen underline underline-offset-3 hover:text-pen-strong;
+}
