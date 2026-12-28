@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ApiForm } from "~/forms/api-form";
 import { TextField } from "~/forms/fields";
 import type { FormFailure } from "~/forms/form-failure";
+import { missingMessages } from "~/forms/missing-messages";
 import { SubmitButton } from "~/ui/button";
 
 import type { Change } from "./changes.server";
@@ -80,7 +81,7 @@ export function DateField({ name = "occurredAt", label }: { name?: string; label
       label={label}
       hint={brasiliaHint}
       type="datetime-local"
-      required
+      missing={missingMessages.date}
     />
   );
 }

@@ -3,12 +3,13 @@ import { z } from "zod";
 import type { Api } from "~/api/api.server";
 import { channelSchema } from "~/complaints/schemas";
 import { toLocalInput } from "~/dates";
+import { missingMessages } from "~/forms/missing-messages";
 
 const readingTimeout = 60_000;
 
 export const printSchema = z.object({
-  file: z.file().min(1, "Escolha uma imagem."),
-  consent: z.literal("true", { error: "Autorize o envio da imagem para continuar." }),
+  file: z.file().min(1, missingMessages.image),
+  consent: z.literal("true", { error: missingMessages.consent }),
 });
 
 const extractionSchema = z.object({

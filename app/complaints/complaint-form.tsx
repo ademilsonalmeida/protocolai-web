@@ -4,6 +4,7 @@ import { toLocalInput } from "~/dates";
 import { ApiForm } from "~/forms/api-form";
 import { SelectField, TextArea, TextField } from "~/forms/fields";
 import type { FormFailure } from "~/forms/form-failure";
+import { missingMessages } from "~/forms/missing-messages";
 import { SubmitButton } from "~/ui/button";
 
 import { categoryLabels, sectorLabels } from "./labels";
@@ -28,7 +29,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         label="Empresa"
         defaultValue={complaint?.companyName}
         maxLength={160}
-        required
+        missing={missingMessages.companyName}
       />
       <SelectField
         icon={Landmark}
@@ -37,7 +38,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         hint="Define se o decreto do SAC se aplica."
         options={sectorLabels}
         defaultValue={complaint?.sector}
-        required
+        missing={missingMessages.sector}
       />
       <SelectField
         icon={Tag}
@@ -45,7 +46,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         label="Tipo de reclamação"
         options={categoryLabels}
         defaultValue={complaint?.category}
-        required
+        missing={missingMessages.category}
       />
       <TextField
         icon={TextQuote}
@@ -54,7 +55,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         hint="Exemplo: cobrança em dobro na fatura de outubro."
         defaultValue={complaint?.subject}
         maxLength={160}
-        required
+        missing={missingMessages.subject}
       />
       <TextArea
         icon={FileText}
@@ -63,7 +64,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         rows={8}
         defaultValue={complaint?.description}
         maxLength={8000}
-        required
+        missing={missingMessages.description}
       />
       <TextField
         icon={CalendarDays}
@@ -72,7 +73,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         hint={`O prazo de resposta conta a partir daqui. ${brasiliaHint}`}
         type="datetime-local"
         defaultValue={complaint && toLocalInput(complaint.registeredAt)}
-        required
+        missing={missingMessages.date}
       />
       <SubmitButton pendingLabel="Salvando…" className="justify-self-start">
         {complaint ? "Salvar alterações" : "Registrar reclamação"}

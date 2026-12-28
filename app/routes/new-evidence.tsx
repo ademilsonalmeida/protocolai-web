@@ -6,6 +6,7 @@ import { optionalText } from "~/complaints/schemas";
 import { ApiForm } from "~/forms/api-form";
 import { TextField } from "~/forms/fields";
 import { FileField } from "~/forms/file-field";
+import { missingMessages } from "~/forms/missing-messages";
 import { submitUpload } from "~/forms/submit-form.server";
 import { requireId } from "~/http/require-id.server";
 import { apiContext } from "~/session/require-session.server";
@@ -19,7 +20,7 @@ const maxMegabytes = 10;
 const uploadTimeout = 60_000;
 
 const evidenceSchema = z.object({
-  file: z.file().min(1, "Escolha um arquivo."),
+  file: z.file().min(1, missingMessages.file),
   description: optionalText(500),
 });
 
@@ -52,6 +53,7 @@ export default function NewEvidence({ actionData }: Route.ComponentProps) {
           label="Arquivo"
           hint={`PNG, JPEG, WebP, PDF, MP3, M4A ou OGG de até ${maxMegabytes} MB.`}
           accept=".png,.jpg,.jpeg,.webp,.pdf,.mp3,.m4a,.ogg"
+          missing={missingMessages.file}
         />
         <TextField
           icon={TextQuote}

@@ -86,6 +86,7 @@ Decisões registradas:
 - [Renovação única do token](docs/adr/0002-renovacao-unica-do-token.md)
 - [Formulários sem dependência de JavaScript](docs/adr/0003-formularios-sem-dependencia-de-javascript.md)
 - [Servidor HTTP próprio](docs/adr/0004-servidor-http-proprio.md)
+- [Validação na página antes do envio](docs/adr/0005-validacao-na-pagina-antes-do-envio.md)
 
 ## Configuração
 

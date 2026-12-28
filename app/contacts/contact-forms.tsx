@@ -1,11 +1,13 @@
 import { CalendarDays, Hash, MessageCircle, NotebookPen, UserRound } from "lucide-react";
+import { use } from "react";
 
 import { brasiliaHint } from "~/complaints/complaint-form";
 import { channelLabels } from "~/complaints/labels";
-import { ApiForm } from "~/forms/api-form";
+import { ApiForm, FormStateContext } from "~/forms/api-form";
 import { SelectField, TextArea, TextField } from "~/forms/fields";
 import { FileField } from "~/forms/file-field";
 import type { FormFailure } from "~/forms/form-failure";
+import { missingMessages } from "~/forms/missing-messages";
 import { SubmitButton } from "~/ui/button";
 import { Notice } from "~/ui/notice";
 
@@ -55,7 +57,7 @@ function ContactForm({ newId, suggestion, failure }: ContactFormProps) {
         label="Canal"
         options={channelLabels}
         defaultValue={suggestion?.channel}
-        required
+        missing={missingMessages.channel}
       />
       <TextField
         icon={CalendarDays}
@@ -64,7 +66,7 @@ function ContactForm({ newId, suggestion, failure }: ContactFormProps) {
         hint={brasiliaHint}
         type="datetime-local"
         defaultValue={suggestion?.occurredAt}
-        required
+        missing={missingMessages.date}
       />
       <TextField
         icon={Hash}
@@ -122,8 +124,9 @@ function PrintForm({ failure }: { failure: FormFailure | undefined }) {
           label="Imagem"
           hint={`PNG, JPEG ou WebP de até ${maxPrintMegabytes} MB.`}
           accept=".png,.jpg,.jpeg,.webp"
+          missing={missingMessages.image}
         />
-        <ConsentField error={failure?.fieldErrors.consent} />
+        <ConsentField />
         <SubmitButton name="intent" value="ler-print" tone="secondary" pendingLabel="Lendo…">
           Ler print
         </SubmitButton>
@@ -132,7 +135,8 @@ function PrintForm({ failure }: { failure: FormFailure | undefined }) {
   );
 }
 
-function ConsentField({ error }: { error: string | undefined }) {
+function ConsentField() {
+  const error = use(FormStateContext).fieldErrors.consent;
   return (
     <div>
       <label className="flex gap-3">
@@ -141,6 +145,7 @@ function ConsentField({ error }: { error: string | undefined }) {
           name="consent"
           value="true"
           required
+          data-missing={missingMessages.consent}
           aria-invalid={error ? true : undefined}
           aria-describedby={error && "consent-error"}
           className="mt-1 size-5 shrink-0 accent-pen"

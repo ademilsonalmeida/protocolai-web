@@ -1,19 +1,20 @@
 import { z } from "zod";
 
 import { fromLocalInput, isLocalInput } from "~/dates";
+import { missingMessages } from "~/forms/missing-messages";
 
 const instant = z.iso.datetime({ offset: true });
 
 export const sectorSchema = z.enum(["FederallyRegulated", "DigitalFinancialService", "Other"], {
-  error: "Escolha o setor da empresa.",
+  error: missingMessages.sector,
 });
 export const categorySchema = z.enum(
   ["General", "UndueCharge", "UnsolicitedService", "Cancellation"],
-  { error: "Escolha o tipo de reclamação." },
+  { error: missingMessages.category },
 );
 export const statusSchema = z.enum(["Open", "Answered", "Resolved"]);
 export const channelSchema = z.enum(["Phone", "Chat", "Messaging", "Email", "InPerson"], {
-  error: "Escolha o canal.",
+  error: missingMessages.channel,
 });
 
 const deadlineSchema = z.object({
@@ -98,7 +99,7 @@ export type Complaint = z.infer<typeof complaintSchema>;
 /** Data digitada no horário de Brasília, convertida para o formato que a API exige. */
 export const typedDate = z
   .string()
-  .refine(isLocalInput, "Informe data e hora.")
+  .refine(isLocalInput, missingMessages.date)
   .transform(fromLocalInput);
 
 /** Texto obrigatório. O navegador envia quebras de linha com dois caracteres; a API conta um. */
@@ -116,11 +117,11 @@ export const optionalText = (max: number) =>
     .pipe(z.string().max(max, `Use até ${max} caracteres.`));
 
 const complaintFields = {
-  companyName: requiredText(160, "Informe a empresa."),
+  companyName: requiredText(160, missingMessages.companyName),
   sector: sectorSchema,
   category: categorySchema,
-  subject: requiredText(160, "Resuma o problema."),
-  description: requiredText(8000, "Conte o que aconteceu."),
+  subject: requiredText(160, missingMessages.subject),
+  description: requiredText(8000, missingMessages.description),
   registeredAt: typedDate,
 };
 

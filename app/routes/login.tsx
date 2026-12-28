@@ -6,6 +6,7 @@ import { loginSchema } from "~/accounts/schemas";
 import { createApi } from "~/api/api.server";
 import { ApiForm } from "~/forms/api-form";
 import { PasswordField, TextField } from "~/forms/fields";
+import { missingMessages } from "~/forms/missing-messages";
 import { readForm, submitForm } from "~/forms/submit-form.server";
 import { forwardedFor } from "~/http/forwarded-for.server";
 import { safeReturnPath } from "~/session/return-path";
@@ -50,7 +51,7 @@ export default function Login({ loaderData, actionData }: Route.ComponentProps) 
           label="E-mail"
           type="email"
           autoComplete="email"
-          required
+          missing={missingMessages.email}
         />
         <PasswordField name="password" label="Senha" autoComplete="current-password" />
         <SubmitButton pendingLabel="Entrando…">Entrar</SubmitButton>

@@ -14,6 +14,22 @@ test("páginas públicas são acessíveis e cabem no celular", async ({ page }) 
   }
 });
 
+test("o cadastro aponta os erros no idioma da página, junto aos campos", async ({ page }) => {
+  await page.goto("/cadastro");
+  const password = page.getByLabel("Senha");
+  await password.fill("123456789");
+  await page.getByRole("button", { name: "Criar conta" }).click();
+
+  await expect(page.getByLabel("Nome")).toBeFocused();
+  await expect(page.getByText("Informe seu nome.")).toBeVisible();
+  await expect(page.getByText("Informe um e-mail válido.")).toBeVisible();
+  await expect(password).toHaveAccessibleDescription(/Use pelo menos 10 caracteres\./);
+  await checkPage(page);
+
+  await password.pressSequentially("0");
+  await expect(password).not.toHaveAttribute("aria-invalid");
+});
+
 test("a sessão se renova em abas simultâneas e as páginas internas são acessíveis", async ({
   page,
   context,

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { Api } from "~/api/api.server";
+import { missingMessages } from "~/forms/missing-messages";
 
 import { requiredText, typedDate } from "./schemas";
 
@@ -12,7 +13,7 @@ export const changeSchema = z.discriminatedUnion("intent", [
   z.object({
     intent: z.literal("registrar-resposta"),
     answeredAt: typedDate,
-    summary: requiredText(4000, "Resuma a resposta da empresa."),
+    summary: requiredText(4000, missingMessages.answer),
   }),
   z.object({ intent: z.literal("registrar-suspensao"), occurredAt }),
   z.object({ intent: z.literal("pedir-historico"), occurredAt }),

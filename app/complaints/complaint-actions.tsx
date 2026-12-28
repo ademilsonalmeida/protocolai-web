@@ -10,6 +10,7 @@ import {
 
 import { TextArea } from "~/forms/fields";
 import type { FormFailure } from "~/forms/form-failure";
+import { missingMessages } from "~/forms/missing-messages";
 import { ButtonLink } from "~/ui/button";
 import { IconTile } from "~/ui/icon-tile";
 
@@ -80,7 +81,12 @@ function FactForms({ complaint, failure }: ComplaintActionsProps) {
           submit="Registrar resposta"
         >
           <DateField name="answeredAt" label="Data da resposta" />
-          <TextArea name="summary" label="O que a empresa respondeu" maxLength={4000} required />
+          <TextArea
+            name="summary"
+            label="O que a empresa respondeu"
+            maxLength={4000}
+            missing={missingMessages.answer}
+          />
         </ChangeDisclosure>
         {disputesCharge && (
           <ChangeDisclosure
