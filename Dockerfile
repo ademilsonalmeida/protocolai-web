@@ -1,4 +1,4 @@
-FROM node:26.15.0-trixie-slim AS base
+FROM node:26.15.1-trixie-slim AS base
 WORKDIR /app
 RUN npm install --global pnpm@10.33.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -11,7 +11,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM node:26.15.0-trixie-slim
+FROM node:26.15.1-trixie-slim
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package.json ./
