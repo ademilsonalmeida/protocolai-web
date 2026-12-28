@@ -19,6 +19,5 @@ test("repassa o arquivo sem os demais cabeçalhos da API", async () => {
     "content-type": "application/pdf",
     "content-disposition": 'attachment; filename="dossie.pdf"',
     "cache-control": "private, no-store",
-    "x-content-type-options": "nosniff",
   });
 });

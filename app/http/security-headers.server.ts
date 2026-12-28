@@ -1,9 +1,9 @@
 /**
- * Cabeçalhos de segurança de um documento HTML. O nonce libera só os scripts desta resposta.
- * Em desenvolvimento a CSP fica de fora, porque o Vite injeta estilos e scripts próprios.
+ * Cabeçalhos de segurança de um documento HTML. Os de toda resposta ficam em web-server.
+ * O nonce libera só os scripts desta resposta. Em desenvolvimento a CSP fica de fora, porque o
+ * Vite injeta estilos e scripts próprios.
  */
 export function setSecurityHeaders(headers: Headers, nonce: string, isProduction: boolean): void {
-  headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "same-origin");
   headers.set("Permissions-Policy", "camera=(), geolocation=(), microphone=()");
   if (isProduction) {

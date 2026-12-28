@@ -13,5 +13,6 @@ export default defineConfig({
       plugins: ["babel-plugin-react-compiler"],
     }),
   ],
+  environments: { ssr: { build: { rollupOptions: { input: "./app/server.ts" } } } },
   resolve: { tsconfigPaths: true },
 });

@@ -78,13 +78,14 @@ React 19 com React Compiler, React Router 8 em modo framework, TypeScript, Tailw
 | `app/api` | Cliente HTTP da API e tradução de erros. |
 | `app/session` | Cookie, renovação de token e proteção de rotas. |
 | `app/forms`, `app/ui` | Formulários acessíveis e componentes visuais. |
-| `app/http` | Cabeçalhos de segurança, arquivos e log. |
+| `app/http` | Servidor HTTP, cabeçalhos de segurança, arquivos e log. |
 
 Decisões registradas:
 
 - [Servidor intermediário com sessão em cookie](docs/adr/0001-servidor-intermediario-com-cookie.md)
 - [Renovação única do token](docs/adr/0002-renovacao-unica-do-token.md)
 - [Formulários sem dependência de JavaScript](docs/adr/0003-formularios-sem-dependencia-de-javascript.md)
+- [Servidor HTTP próprio](docs/adr/0004-servidor-http-proprio.md)
 
 ## Configuração
 
@@ -92,8 +93,20 @@ Decisões registradas:
 | --- | --- |
 | `API_URL` | Endereço da API, visto pelo servidor web. |
 | `SESSION_SECRET` | Assina o cookie de sessão. Mínimo de 32 caracteres. |
-| `COOKIE_SECURE` | `true` por padrão. Use `false` só em `http://localhost`. |
-| `TRUST_PROXY` | Repassa à API o `X-Forwarded-For` recebido. Use `true` só atrás de um proxy que o sobrescreva. |
+| `COOKIE_SECURE` | `true` por padrão: o cookie só trafega por HTTPS, e o navegador é instruído a não usar HTTP. Use `false` só em `http://localhost`. |
+| `TRUST_PROXY` | `false` por padrão. Com `true`, usa os cabeçalhos do proxy descritos abaixo. |
+| `PORT` | Porta do servidor. `3000` por padrão. |
+
+### Publicação
+
+Publique só atrás de um proxy HTTPS, com `COOKIE_SECURE=true` e `TRUST_PROXY=true`. Sem `TRUST_PROXY=true`, todo formulário é recusado com 400, porque a origem `https://` não confere com a do servidor.
+
+O proxy precisa redirecionar HTTP para HTTPS e sobrescrever estes cabeçalhos, sem aceitar os valores do visitante:
+
+- `X-Forwarded-Proto` e `X-Forwarded-Host`: formam o endereço público, conferido em cada envio de formulário.
+- `X-Forwarded-For`: repassado à API para contar tentativas por visitante.
+
+A aplicação não pode ser acessível sem passar pelo proxy.
 
 ## Limitações conhecidas
 

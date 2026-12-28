@@ -21,4 +21,4 @@ COPY --from=build /app/build build
 USER node
 EXPOSE 3000
 # Sem gerenciador de pacotes no meio, o Node recebe os sinais de encerramento.
-CMD ["node", "node_modules/@react-router/serve/bin.cjs", "build/server/index.js"]
+CMD ["node", "build/server/index.js"]

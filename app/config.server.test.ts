@@ -10,12 +10,14 @@ test("usa padrões seguros quando as opções não são informadas", () => {
     sessionSecret: valid.SESSION_SECRET,
     isCookieSecure: true,
     trustsProxy: false,
+    port: 3000,
   });
 });
 
 test("cita todas as variáveis inválidas sem revelar os valores", () => {
-  const read = () => readConfig({ API_URL: "ftp://x", SESSION_SECRET: "curta", TRUST_PROXY: "1" });
+  const read = () =>
+    readConfig({ API_URL: "ftp://x", SESSION_SECRET: "curta", TRUST_PROXY: "1", PORT: "web" });
 
-  expect(read).toThrow(/API_URL.*SESSION_SECRET.*TRUST_PROXY/);
+  expect(read).toThrow(/API_URL.*SESSION_SECRET.*TRUST_PROXY.*PORT/);
   expect(read).not.toThrow(/curta/);
 });

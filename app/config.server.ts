@@ -6,6 +6,8 @@ const flag = (byDefault: "true" | "false") =>
     .default(byDefault)
     .transform((value) => value === "true");
 
+const portRule = "deve ser um número de 1 a 65535";
+
 const environment = z.object({
   API_URL: z.url({ protocol: /^https?$/, error: "deve ser uma URL http ou https" }),
   SESSION_SECRET: z
@@ -13,6 +15,12 @@ const environment = z.object({
     .min(32, { error: "deve ter pelo menos 32 caracteres" }),
   COOKIE_SECURE: flag("true"),
   TRUST_PROXY: flag("false"),
+  PORT: z.coerce
+    .number({ error: portRule })
+    .int({ error: portRule })
+    .min(1, { error: portRule })
+    .max(65_535, { error: portRule })
+    .default(3000),
 });
 
 export type Config = {
@@ -20,6 +28,7 @@ export type Config = {
   sessionSecret: string;
   isCookieSecure: boolean;
   trustsProxy: boolean;
+  port: number;
 };
 
 /**
@@ -38,6 +47,7 @@ export function readConfig(variables: Record<string, string | undefined>): Confi
     sessionSecret: parsed.data.SESSION_SECRET,
     isCookieSecure: parsed.data.COOKIE_SECURE,
     trustsProxy: parsed.data.TRUST_PROXY,
+    port: parsed.data.PORT,
   };
 }
 

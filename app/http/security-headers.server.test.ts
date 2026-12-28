@@ -10,7 +10,6 @@ test("libera em produção apenas os scripts com o nonce da resposta", () => {
   const policy = headers.get("Content-Security-Policy");
   expect(policy).toContain("script-src 'self' 'nonce-abc'");
   expect(policy).not.toContain("unsafe-inline");
-  expect(headers.get("X-Content-Type-Options")).toBe("nosniff");
 });
 
 test("não aplica a CSP em desenvolvimento", () => {
