@@ -2,6 +2,17 @@
 
 Aplicação web para o consumidor brasileiro guardar protocolos de atendimento, acompanhar os prazos do decreto do SAC e baixar um dossiê com as provas. Consome a [Protocolaí API](../../../protocolai-api).
 
+![Registro de uma reclamação: o formulário é preenchido, os prazos aparecem com a base legal e o dossiê em PDF é aberto](docs/images/demo.gif)
+
+<details>
+<summary>Tema escuro</summary>
+
+![Agenda de prazos no tema escuro, com um prazo vencido e seis a vencer](docs/images/prazos-escuro.webp)
+
+</details>
+
+As telas usam dados fictícios.
+
 ## O que faz
 
 - **Agenda de prazos** vencidos e a vencer, com a base legal de cada um e uma régua que mostra onde você está.
