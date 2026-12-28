@@ -116,6 +116,10 @@ A aplicação não pode ser acessível sem passar pelo proxy.
 - Os testes de ponta a ponta rodam apenas no Chrome.
 - Não há confirmação de e-mail nem recuperação de senha, que a API não oferece.
 
+## Design
+
+Linguagem visual inspirada no kit "App Mobile", publicado na Figma Community, com os mesmos nomes e valores de cor dos clientes Flutter e MAUI. O verde do kit foi escurecido onde há texto, para atender ao contraste do WCAG 2.2 AA. O tema escuro foi criado para este projeto.
+
 ## Licença
 
-Código sob a licença [MIT](LICENSE).
+Código sob a licença [MIT](LICENSE). As fontes Inter e Atkinson Hyperlegible Mono seguem a SIL Open Font License, e os ícones do [Lucide](https://lucide.dev), a licença ISC.

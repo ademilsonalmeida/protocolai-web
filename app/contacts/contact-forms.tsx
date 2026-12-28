@@ -1,3 +1,5 @@
+import { CalendarDays, Hash, MessageCircle, NotebookPen, UserRound } from "lucide-react";
+
 import { brasiliaHint } from "~/complaints/complaint-form";
 import { channelLabels } from "~/complaints/labels";
 import { ApiForm } from "~/forms/api-form";
@@ -48,6 +50,7 @@ function ContactForm({ newId, suggestion, failure }: ContactFormProps) {
       {suggestion && <ReadingNotice companyName={suggestion.companyName} />}
       <input type="hidden" name="id" value={failure?.values.id ?? newId} />
       <SelectField
+        icon={MessageCircle}
         name="channel"
         label="Canal"
         options={channelLabels}
@@ -55,6 +58,7 @@ function ContactForm({ newId, suggestion, failure }: ContactFormProps) {
         required
       />
       <TextField
+        icon={CalendarDays}
         name="occurredAt"
         label="Data do contato"
         hint={brasiliaHint}
@@ -63,14 +67,21 @@ function ContactForm({ newId, suggestion, failure }: ContactFormProps) {
         required
       />
       <TextField
+        icon={Hash}
         name="protocolNumber"
         label="Número do protocolo (opcional)"
         defaultValue={suggestion?.protocolNumber}
         maxLength={60}
         autoComplete="off"
       />
-      <TextField name="attendantName" label="Quem atendeu (opcional)" maxLength={120} />
+      <TextField
+        icon={UserRound}
+        name="attendantName"
+        label="Quem atendeu (opcional)"
+        maxLength={120}
+      />
       <TextArea
+        icon={NotebookPen}
         name="notes"
         label="Anotações (opcional)"
         hint="O que foi dito e prometido."
@@ -100,8 +111,8 @@ function ReadingNotice({ companyName }: { companyName: string | null }) {
 
 function PrintForm({ failure }: { failure: FormFailure | undefined }) {
   return (
-    <section className="rounded-md border border-line bg-sheet p-5">
-      <h2 className="text-xl font-bold">Preencher com um print</h2>
+    <section className="card p-4">
+      <h2 className="text-lg font-bold">Preencher com um print</h2>
       <p className="mt-1 mb-4 text-sm text-muted">
         Opcional. Uma inteligência artificial lê a imagem e sugere os dados.
       </p>

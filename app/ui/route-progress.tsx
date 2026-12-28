@@ -15,8 +15,8 @@ export function RouteProgress() {
   }, [pathname]);
 
   return (
-    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-10 h-1 overflow-hidden">
-      {isNavigating && <div className="pending-bar h-full w-2/5 bg-pen" />}
+    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-20 h-1 overflow-hidden">
+      {isNavigating && <div className="pending-bar h-full w-2/5 bg-canary" />}
     </div>
   );
 }

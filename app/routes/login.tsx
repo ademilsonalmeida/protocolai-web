@@ -1,4 +1,5 @@
-import { Link, redirect, useSearchParams } from "react-router";
+import { Mail } from "lucide-react";
+import { redirect } from "react-router";
 
 import { AccountPage } from "~/accounts/account-page";
 import { loginSchema } from "~/accounts/schemas";
@@ -31,26 +32,29 @@ export async function action({ request, url, context }: Route.ActionArgs) {
 }
 
 export default function Login({ loaderData, actionData }: Route.ComponentProps) {
-  const [searchParams] = useSearchParams();
-
   return (
-    <AccountPage title="Entrar">
+    <AccountPage
+      title="Entrar"
+      description="Veja seus prazos e protocolos."
+      alternative={{ pathname: "/cadastro", label: "Criar conta" }}
+    >
       {loaderData.notice && !actionData && (
         <div className="mb-5">
           <Notice tone="info">{loaderData.notice}</Notice>
         </div>
       )}
       <ApiForm failure={actionData}>
-        <TextField name="email" label="E-mail" type="email" autoComplete="email" required />
+        <TextField
+          icon={Mail}
+          name="email"
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          required
+        />
         <PasswordField name="password" label="Senha" autoComplete="current-password" />
         <SubmitButton pendingLabel="Entrando…">Entrar</SubmitButton>
       </ApiForm>
-      <p className="mt-6">
-        Ainda não tem conta?{" "}
-        <Link to={{ pathname: "/cadastro", search: searchParams.toString() }} className="link">
-          Criar conta
-        </Link>
-      </p>
     </AccountPage>
   );
 }

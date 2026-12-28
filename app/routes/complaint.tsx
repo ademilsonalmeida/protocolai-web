@@ -50,8 +50,8 @@ export default function ComplaintPage({ loaderData, actionData }: Route.Componen
         {complaint.subject}
       </PageTitle>
       {/* A chave recolhe e limpa os formulários depois de cada mudança salva. */}
-      <div key={complaint.updatedAt} className="grid gap-10 lg:grid-cols-[1fr_20rem]">
-        <div className="grid min-w-0 content-start gap-10">
+      <div key={complaint.updatedAt} className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+        <div className="grid min-w-0 content-start gap-8">
           <Summary complaint={complaint} />
           <Deadlines complaint={complaint} now={now} />
           <ContactList complaint={complaint} failure={actionData} />
@@ -87,10 +87,10 @@ function Summary({ complaint }: { complaint: Complaint }) {
   ];
 
   return (
-    <section aria-label="Resumo">
+    <section aria-label="Resumo" className="card p-4 sm:p-5">
       <StatusBadge status={complaint.status} />
       <p className="mt-4 max-w-prose wrap-anywhere whitespace-pre-line">{complaint.description}</p>
-      <dl className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-[auto_1fr]">
+      <dl className="mt-4 grid gap-x-8 gap-y-2 border-t border-line pt-4 sm:grid-cols-[auto_1fr]">
         {facts.map(
           ([name, value]) =>
             value && (
@@ -111,7 +111,7 @@ function Deadlines({ complaint, now }: { complaint: Complaint; now: string }) {
 
   return (
     <section>
-      <h2 className="mb-4 text-xl font-bold">Prazos</h2>
+      <h2 className="mb-3 text-lg font-bold">Prazos</h2>
       {complaint.isCoveredByDecree ? (
         <ul className="grid gap-4">
           {complaint.deadlines.map((deadline) => {

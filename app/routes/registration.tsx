@@ -1,4 +1,5 @@
-import { Link, redirect, useSearchParams } from "react-router";
+import { Mail, UserRound } from "lucide-react";
+import { redirect } from "react-router";
 
 import { AccountPage } from "~/accounts/account-page";
 import { registrationSchema } from "~/accounts/schemas";
@@ -29,12 +30,15 @@ export async function action({ request, url, context }: Route.ActionArgs) {
 }
 
 export default function Registration({ actionData }: Route.ComponentProps) {
-  const [searchParams] = useSearchParams();
-
   return (
-    <AccountPage title="Criar conta">
+    <AccountPage
+      title="Criar conta"
+      description="Guarde protocolos e acompanhe os prazos das suas reclamações."
+      alternative={{ pathname: "/entrar", label: "Entrar" }}
+    >
       <ApiForm failure={actionData}>
         <TextField
+          icon={UserRound}
           name="name"
           label="Nome"
           hint="Aparece no dossiê em PDF."
@@ -42,7 +46,14 @@ export default function Registration({ actionData }: Route.ComponentProps) {
           maxLength={120}
           required
         />
-        <TextField name="email" label="E-mail" type="email" autoComplete="email" required />
+        <TextField
+          icon={Mail}
+          name="email"
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          required
+        />
         <PasswordField
           name="password"
           label="Senha"
@@ -52,12 +63,6 @@ export default function Registration({ actionData }: Route.ComponentProps) {
         />
         <SubmitButton pendingLabel="Criando conta…">Criar conta</SubmitButton>
       </ApiForm>
-      <p className="mt-6">
-        Já tem conta?{" "}
-        <Link to={{ pathname: "/entrar", search: searchParams.toString() }} className="link">
-          Entrar
-        </Link>
-      </p>
     </AccountPage>
   );
 }

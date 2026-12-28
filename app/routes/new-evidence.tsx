@@ -1,3 +1,4 @@
+import { TextQuote } from "lucide-react";
 import { redirect } from "react-router";
 import { z } from "zod";
 
@@ -53,6 +54,7 @@ export default function NewEvidence({ actionData }: Route.ComponentProps) {
           accept=".png,.jpg,.jpeg,.webp,.pdf,.mp3,.m4a,.ogg"
         />
         <TextField
+          icon={TextQuote}
           name="description"
           label="Descrição (opcional)"
           hint="Exemplo: fatura de outubro com a cobrança repetida."

@@ -18,7 +18,7 @@ export function FilterLinks({ label, name, options, current }: FilterLinksProps)
             <Link
               to={value ? `?${name}=${value}` : "?"}
               aria-current={value === current ? "true" : undefined}
-              className="inline-flex min-h-11 items-center rounded-md border border-edge bg-sheet px-4 hover:border-pen aria-[current=true]:border-pen aria-[current=true]:bg-pen aria-[current=true]:font-semibold aria-[current=true]:text-on-pen"
+              className="inline-flex min-h-11 items-center rounded-md bg-mint px-4 hover:text-pen-strong hover:underline aria-[current=true]:bg-pen aria-[current=true]:font-bold aria-[current=true]:text-on-pen"
             >
               {text}
             </Link>

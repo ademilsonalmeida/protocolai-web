@@ -1,5 +1,5 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import type { BrowserContext, Page } from "@playwright/test";
+import type { BrowserContext, Locator, Page } from "@playwright/test";
 import { createCookieSessionStorage } from "react-router";
 
 import { deleteAccount, expect, openComplaint, register, test } from "./app";
@@ -50,6 +50,11 @@ test("a sessão se renova em abas simultâneas e as páginas internas são acess
     });
   }
 
+  await test.step("a navegação fixa do celular não cobre o controle com foco", async () => {
+    await page.goto("/reclamacoes/nova");
+    await checkMobileNavigation(page);
+  });
+
   await deleteAccount(page, account);
 });
 
@@ -67,6 +72,29 @@ async function checkPage(page: Page) {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow, `rolagem horizontal em ${page.url()}`).toBe(0);
+  if (original) await page.setViewportSize(original);
+}
+
+async function checkMobileNavigation(page: Page) {
+  const original = page.viewportSize();
+  await page.setViewportSize({ width: 360, height: 740 });
+  const top = async (locator: Locator) => (await locator.boundingBox())?.y ?? Number.NaN;
+  const navigation = page.getByRole("navigation", { name: "Principal" });
+  expect(await top(navigation)).toBeGreaterThan(600);
+
+  const controls = page.getByRole("main").locator("input:visible, select, textarea, button");
+  await controls.first().focus();
+  for (let index = 0; index < (await controls.count()); index++) {
+    const focused = page.locator(":focus");
+    // Um campo alto pode continuar abaixo da navegação; o começo dele precisa estar à vista.
+    const start = await focused.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      return box.top + Math.min(box.height, 48);
+    });
+    const name = await focused.getAttribute("name");
+    expect(start, `foco em ${name}`).toBeLessThanOrEqual(await top(navigation));
+    await page.keyboard.press("Tab");
+  }
   if (original) await page.setViewportSize(original);
 }
 

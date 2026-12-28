@@ -8,6 +8,7 @@ import { readForm, submitForm } from "~/forms/submit-form.server";
 import { apiContext } from "~/session/require-session.server";
 import { sessionContext } from "~/session/session.server";
 import { SubmitButton } from "~/ui/button";
+import { InitialTile } from "~/ui/icon-tile";
 import { PageTitle } from "~/ui/page-title";
 
 import type { Route } from "./+types/account";
@@ -44,16 +45,19 @@ export default function Account({ loaderData, actionData }: Route.ComponentProps
   return (
     <>
       <PageTitle>Conta</PageTitle>
-      <dl className="grid max-w-xl gap-x-8 gap-y-2 sm:grid-cols-[auto_1fr]">
-        <dt className="text-muted">Nome</dt>
-        <dd className="wrap-anywhere">{loaderData.name}</dd>
-        <dt className="text-muted">E-mail</dt>
-        <dd className="wrap-anywhere">{loaderData.email}</dd>
-        <dt className="text-muted">Conta criada em</dt>
-        <dd>{dateFormat.format(new Date(loaderData.createdAt))}</dd>
-      </dl>
-      <section className="mt-12 max-w-xl border-t border-line pt-8">
-        <h2 className="text-xl font-bold">Excluir conta</h2>
+      <section aria-label="Perfil" className="flex max-w-xl gap-4 card p-5">
+        <InitialTile name={loaderData.name} />
+        <dl className="grid min-w-0 gap-x-8 gap-y-2 sm:grid-cols-[auto_1fr]">
+          <dt className="text-muted">Nome</dt>
+          <dd className="font-bold wrap-anywhere">{loaderData.name}</dd>
+          <dt className="text-muted">E-mail</dt>
+          <dd className="wrap-anywhere">{loaderData.email}</dd>
+          <dt className="text-muted">Conta criada em</dt>
+          <dd>{dateFormat.format(new Date(loaderData.createdAt))}</dd>
+        </dl>
+      </section>
+      <section className="mt-8 max-w-xl card p-5">
+        <h2 className="text-lg font-bold">Excluir conta</h2>
         <p className="mt-2 mb-5 text-muted">
           Apaga suas reclamações, contatos, provas e dados de acesso. Não pode ser desfeito. Baixe
           os dossiês antes, se precisar deles.

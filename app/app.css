@@ -1,28 +1,38 @@
 @import "tailwindcss";
-@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/atkinson-hyperlegible-mono";
 
-/* As cores vêm do bloco de atendimento em vias: folha branca, via amarela e carimbo vermelho. */
+/*
+ * Os mesmos nomes e valores dos clientes Flutter e MAUI. Verde para a marca e as ações; amarelo
+ * (canary), vermelho (stamp) e verde claro (leaf) para a situação dos prazos.
+ */
 @theme {
   --color-*: initial;
-  --color-desk: light-dark(#eef1f7, #0f1424);
-  --color-sheet: light-dark(#ffffff, #182036);
-  --color-ink: light-dark(#17203d, #e8ecf8);
-  --color-muted: light-dark(#4f5a79, #a8b2cf);
-  --color-line: light-dark(#ccd4e6, #35415f);
-  --color-edge: light-dark(#7482a6, #7c8cb8);
-  --color-pen: light-dark(#1f47b4, #a3bbff);
-  --color-pen-strong: light-dark(#17368c, #c6d5ff);
-  --color-on-pen: light-dark(#ffffff, #0f1424);
-  --color-canary: light-dark(#ffefad, #453a10);
+  --color-desk: light-dark(#f9fffc, #0b1712);
+  --color-sheet: light-dark(#ffffff, #13231b);
+  --color-mint: light-dark(#eafaf2, #183126);
+  --color-ink: light-dark(#2b3330, #e6f2ec);
+  --color-muted: light-dark(#5a6660, #a6bbb0);
+  --color-line: light-dark(#cfe5da, #2b4337);
+  --color-edge: light-dark(#73897e, #6f8f80);
+  --color-pen: light-dark(#147d4c, #5fd39d);
+  --color-pen-strong: light-dark(#005831, #a5ecc8);
+  --color-on-pen: light-dark(#ffffff, #06251a);
+  --color-band: light-dark(#147d4c, #0f3d29);
+  --color-on-band: #ffffff;
+  --color-bubble: light-dark(#0f6a40, #17593c);
+  --color-canary: light-dark(#fff1c2, #453a10);
   --color-canary-ink: light-dark(#5a4200, #ffe28f);
-  --color-stamp: light-dark(#fde3e0, #4a1c1a);
+  --color-stamp: light-dark(#fdeae7, #4a1c1a);
   --color-stamp-ink: light-dark(#a3211a, #ffaca4);
-  --color-stamp-solid: light-dark(#b3261e, #ff9d94);
-  --color-leaf: light-dark(#dbf2e5, #143b2b);
-  --color-leaf-ink: light-dark(#125a3e, #8fe3bb);
+  --color-stamp-solid: light-dark(#c0392b, #ff9d94);
+  --color-leaf: light-dark(#d8f3e4, #164330);
+  --color-leaf-ink: light-dark(#005831, #8fe3bb);
 
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --shadow-card: 0 1px 4px rgb(0 88 49 / 0.1);
+
+  /* O número de protocolo usa uma fonte que distingue 0 de O. */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
 }
 
@@ -46,11 +56,20 @@
   }
 }
 
-/* Picote entre o canhoto e a folha. */
-@utility perforation {
-  height: 1px;
-  background-image: linear-gradient(to right, var(--color-edge) 55%, transparent 55%);
-  background-size: 10px 1px;
+@utility card {
+  @apply rounded-lg border border-line bg-sheet shadow-card;
+}
+
+/* Círculos decorativos da faixa verde, mais escuros que ela para não reduzir o contraste do texto. */
+@utility bubbles {
+  background-image:
+    radial-gradient(circle at 8% calc(100% + 1rem), var(--color-bubble) 3rem, transparent 3.05rem),
+    radial-gradient(circle at 46% -1.25rem, var(--color-bubble) 2.5rem, transparent 2.55rem),
+    radial-gradient(
+      circle at 94% calc(100% + 0.5rem),
+      var(--color-bubble) 4rem,
+      transparent 4.05rem
+    );
 }
 
 @media (prefers-reduced-motion: no-preference) {

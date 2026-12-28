@@ -1,11 +1,21 @@
+import {
+  Clock,
+  FileClock,
+  type LucideIcon,
+  MessageSquareReply,
+  Mic,
+  OctagonPause,
+} from "lucide-react";
 import type { ReactNode } from "react";
+
+import { IconTile } from "~/ui/icon-tile";
 
 import { DeadlineRuler } from "./deadline-ruler";
 import { deadlineLabels, deadlineStatusLabel, describeDue } from "./labels";
 import type { Deadline } from "./schemas";
 
 const tones: Record<Deadline["status"], string> = {
-  OnTrack: "border border-edge text-ink",
+  OnTrack: "bg-mint text-pen-strong",
   DueSoon: "bg-canary text-canary-ink",
   Overdue: "bg-stamp text-stamp-ink",
   Fulfilled: "bg-leaf text-leaf-ink",
@@ -16,6 +26,13 @@ const tones: Record<Deadline["status"], string> = {
 const toneOf = ({ kind, status }: Deadline) =>
   tones[kind === "RecordingRetention" && status === "Overdue" ? "OnTrack" : status];
 
+const icons: Record<Deadline["kind"], LucideIcon> = {
+  ProviderResponse: MessageSquareReply,
+  ChargeSuspension: OctagonPause,
+  HistoryDelivery: FileClock,
+  RecordingRetention: Mic,
+};
+
 type DeadlineCardProps = { deadline: Deadline; now: string; children?: ReactNode };
 
 /** Um prazo legal com situação, vencimento e base legal. O conteúdo extra diz a que ele se refere. */
@@ -23,21 +40,29 @@ export function DeadlineCard({ deadline, now, children }: DeadlineCardProps) {
   const isPending = !deadline.status.startsWith("Fulfilled");
 
   return (
-    <article className="rounded-md border border-line bg-sheet p-5">
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <h3 className="text-lg font-bold">{deadlineLabels[deadline.kind]}</h3>
-        <span className={`rounded-sm px-2 py-0.5 text-sm font-semibold ${toneOf(deadline)}`}>
-          {deadlineStatusLabel(deadline)}
-        </span>
+    <article className="flex h-full flex-col card p-4">
+      <div className="mb-3 flex gap-3">
+        <IconTile icon={icons[deadline.kind]} />
+        <div className="min-w-0">
+          <h3 className="text-lg leading-snug font-bold">{deadlineLabels[deadline.kind]}</h3>
+          {children}
+          <span
+            className={`mt-2 inline-block rounded-md px-2 py-1 text-sm font-semibold ${toneOf(deadline)}`}
+          >
+            {deadlineStatusLabel(deadline)}
+          </span>
+        </div>
       </div>
-      {children && <div className="mt-1">{children}</div>}
-      {isPending && (
-        <>
-          <p className="mt-2 mb-3">{describeDue(deadline, now)}</p>
-          <DeadlineRuler deadline={deadline} now={now} />
-        </>
-      )}
-      <p className="mt-2 text-sm text-muted">{deadline.legalBasis}</p>
+      {isPending && <DeadlineRuler deadline={deadline} now={now} />}
+      <div className="mt-auto border-t border-line pt-3 text-sm">
+        {isPending && (
+          <p className="mb-1 flex gap-2 font-semibold">
+            <Clock className="mt-0.5 size-4 shrink-0 text-pen" />
+            {describeDue(deadline, now)}
+          </p>
+        )}
+        <p className="text-muted">{deadline.legalBasis}</p>
+      </div>
     </article>
   );
 }

@@ -25,7 +25,7 @@ export function DeadlineRuler({ deadline, now }: { deadline: Deadline; now: stri
   const isLate = due < 100;
 
   return (
-    <svg aria-hidden="true" className="h-4 w-full overflow-visible">
+    <svg aria-hidden="true" className="mb-3 h-4 w-full overflow-visible">
       <rect y="6" width="100%" height="4" rx="2" className="fill-line" />
       <rect y="6" width={`${Math.min(elapsed, due)}%`} height="4" rx="2" className="fill-pen" />
       {isLate && (

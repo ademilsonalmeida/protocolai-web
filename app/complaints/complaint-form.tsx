@@ -1,3 +1,5 @@
+import { Building2, CalendarDays, FileText, Landmark, Tag, TextQuote } from "lucide-react";
+
 import { toLocalInput } from "~/dates";
 import { ApiForm } from "~/forms/api-form";
 import { SelectField, TextArea, TextField } from "~/forms/fields";
@@ -21,6 +23,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
     <ApiForm failure={failure} className="max-w-2xl">
       {newId && <input type="hidden" name="id" value={failure?.values.id ?? newId} />}
       <TextField
+        icon={Building2}
         name="companyName"
         label="Empresa"
         defaultValue={complaint?.companyName}
@@ -28,6 +31,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         required
       />
       <SelectField
+        icon={Landmark}
         name="sector"
         label="Setor"
         hint="Define se o decreto do SAC se aplica."
@@ -36,6 +40,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         required
       />
       <SelectField
+        icon={Tag}
         name="category"
         label="Tipo de reclamação"
         options={categoryLabels}
@@ -43,6 +48,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         required
       />
       <TextField
+        icon={TextQuote}
         name="subject"
         label="Resumo"
         hint="Exemplo: cobrança em dobro na fatura de outubro."
@@ -51,6 +57,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         required
       />
       <TextArea
+        icon={FileText}
         name="description"
         label="O que aconteceu"
         rows={8}
@@ -59,6 +66,7 @@ export function ComplaintForm({ failure, newId, complaint }: ComplaintFormProps)
         required
       />
       <TextField
+        icon={CalendarDays}
         name="registeredAt"
         label="Quando você reclamou na empresa"
         hint={`O prazo de resposta conta a partir daqui. ${brasiliaHint}`}

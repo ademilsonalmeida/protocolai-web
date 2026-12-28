@@ -1,3 +1,4 @@
+import { CalendarDays, ChevronRight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { ApiForm } from "~/forms/api-form";
@@ -49,16 +50,20 @@ export function ChangeForm(props: ChangeFormProps) {
   );
 }
 
-type DisclosureProps = ChangeFormProps & { title: string };
+type DisclosureProps = ChangeFormProps & { icon: LucideIcon; title: string };
 
 /** Mudança recolhida sob um título. Abre sozinha quando o servidor recusa o envio. */
-export function ChangeDisclosure({ title, ...props }: DisclosureProps) {
+export function ChangeDisclosure({ icon: Icon, title, ...props }: DisclosureProps) {
   const isRefused = belongsTo(props.failure, props.intent, props.target ?? noTarget);
 
   return (
     <details open={isRefused} className="group">
-      <summary className="cursor-pointer py-2 font-semibold text-pen hover:text-pen-strong">
-        {title}
+      <summary
+        className={`flex min-h-12 cursor-pointer list-none items-center gap-3 py-2 hover:underline [&::-webkit-details-marker]:hidden ${props.tone === "danger" ? "text-stamp-ink" : ""}`}
+      >
+        <Icon className={`size-5 shrink-0 ${props.tone === "danger" ? "" : "text-pen"}`} />
+        <span className="flex-1">{title}</span>
+        <ChevronRight className="size-5 shrink-0 group-open:rotate-90 motion-safe:transition-transform" />
       </summary>
       <div className="pt-2 pb-4">
         <ChangeForm {...props} />
@@ -68,5 +73,14 @@ export function ChangeDisclosure({ title, ...props }: DisclosureProps) {
 }
 
 export function DateField({ name = "occurredAt", label }: { name?: string; label: string }) {
-  return <TextField name={name} label={label} hint={brasiliaHint} type="datetime-local" required />;
+  return (
+    <TextField
+      icon={CalendarDays}
+      name={name}
+      label={label}
+      hint={brasiliaHint}
+      type="datetime-local"
+      required
+    />
+  );
 }

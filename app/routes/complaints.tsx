@@ -1,3 +1,4 @@
+import { Clock, ReceiptText } from "lucide-react";
 import { Link } from "react-router";
 
 import { deadlineLabels, describeDue } from "~/complaints/labels";
@@ -6,7 +7,9 @@ import { StatusBadge } from "~/complaints/status-badge";
 import { formatDate } from "~/dates";
 import { apiContext } from "~/session/require-session.server";
 import { ButtonLink } from "~/ui/button";
+import { EmptyState } from "~/ui/empty-state";
 import { FilterLinks } from "~/ui/filter-links";
+import { InitialTile } from "~/ui/icon-tile";
 import { PageTitle } from "~/ui/page-title";
 
 import type { Route } from "./+types/complaints";
@@ -40,9 +43,13 @@ export default function Complaints({
       </PageTitle>
       <FilterLinks label="Situação" name="situacao" options={filters} current={status} />
       {complaints.items.length === 0 ? (
-        <p className="mt-8 text-muted">
-          {status ? "Nenhuma reclamação nesta situação." : "Você ainda não registrou reclamações."}
-        </p>
+        <div className="mt-6">
+          <EmptyState icon={ReceiptText}>
+            {status
+              ? "Nenhuma reclamação nesta situação."
+              : "Você ainda não registrou reclamações."}
+          </EmptyState>
+        </div>
       ) : (
         <ComplaintList items={complaints.items} now={now} />
       )}
@@ -53,22 +60,26 @@ export default function Complaints({
 
 function ComplaintList({ items, now }: { items: ComplaintPage["items"]; now: string }) {
   return (
-    <ul className="mt-8 divide-y divide-line rounded-md border border-line bg-sheet">
+    <ul className="mt-6 grid gap-4 md:grid-cols-2">
       {items.map((complaint) => (
-        <li key={complaint.id} className="grid gap-1 px-5 py-4 md:grid-cols-[1fr_auto] md:gap-x-6">
-          <div className="wrap-anywhere">
-            <Link to={`/reclamacoes/${complaint.id}`} className="text-lg link">
-              {complaint.companyName}
-            </Link>
-            <p>{complaint.subject}</p>
+        <li key={complaint.id} className="flex flex-col card p-4">
+          <div className="mb-3 flex gap-3">
+            <InitialTile name={complaint.companyName} />
+            <div className="min-w-0 wrap-anywhere">
+              <Link to={`/reclamacoes/${complaint.id}`} className="text-lg link">
+                {complaint.companyName}
+              </Link>
+              <p className="mb-2">{complaint.subject}</p>
+              <StatusBadge status={complaint.status} />
+            </div>
           </div>
-          <div className="md:text-right">
-            <StatusBadge status={complaint.status} />
-          </div>
-          <p className="text-sm text-muted md:col-span-2">
-            Registrada em {formatDate(complaint.registeredAt)}
-            {complaint.nextDeadline &&
-              `. ${deadlineLabels[complaint.nextDeadline.kind]}: ${describeDue(complaint.nextDeadline, now).toLowerCase()}`}
+          <p className="mt-auto flex gap-2 border-t border-line pt-3 text-sm text-muted">
+            <Clock className="mt-0.5 size-4 shrink-0" />
+            <span>
+              Registrada em {formatDate(complaint.registeredAt)}
+              {complaint.nextDeadline &&
+                `. ${deadlineLabels[complaint.nextDeadline.kind]}: ${describeDue(complaint.nextDeadline, now).toLowerCase()}`}
+            </span>
           </p>
         </li>
       ))}

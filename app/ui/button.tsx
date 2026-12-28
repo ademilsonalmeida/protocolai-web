@@ -1,15 +1,18 @@
 import type { ComponentProps } from "react";
 import { Link, useLocation, useNavigation } from "react-router";
 
-type Tone = "primary" | "secondary" | "danger";
+type Tone = "primary" | "secondary" | "danger" | "band" | "inverse";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 font-semibold motion-safe:transition-colors disabled:cursor-progress disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 font-bold motion-safe:transition-colors disabled:cursor-progress disabled:opacity-60";
 
 const tones: Record<Tone, string> = {
   primary: "bg-pen text-on-pen hover:bg-pen-strong",
-  secondary: "border border-edge bg-sheet text-ink hover:border-pen hover:text-pen",
+  secondary: "border border-pen bg-sheet text-pen-strong hover:bg-mint",
   danger: "border border-stamp-solid bg-sheet text-stamp-ink hover:bg-stamp",
+  // Sobre a faixa verde.
+  band: "border border-on-band text-on-band hover:bg-bubble focus-visible:outline-on-band",
+  inverse: "bg-on-band text-band hover:underline focus-visible:outline-on-band",
 };
 
 const classesOf = (tone: Tone, className = "") => `${base} ${tones[tone]} ${className}`;

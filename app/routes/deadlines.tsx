@@ -1,9 +1,11 @@
+import { CalendarCheck } from "lucide-react";
 import { Link } from "react-router";
 
 import { DeadlineCard } from "~/complaints/deadline-card";
 import { upcomingDeadlinesSchema } from "~/complaints/schemas";
 import { apiContext } from "~/session/require-session.server";
 import { ButtonLink } from "~/ui/button";
+import { EmptyState } from "~/ui/empty-state";
 import { FilterLinks } from "~/ui/filter-links";
 import { PageTitle } from "~/ui/page-title";
 
@@ -34,12 +36,14 @@ export default function Deadlines({ loaderData: { days, now, deadlines } }: Rout
       </PageTitle>
       <FilterLinks label="Período" name="dias" options={windows} current={days} />
       {deadlines.length === 0 ? (
-        <p className="mt-8 max-w-prose text-muted">
-          Nenhum prazo vencido ou a vencer em {days} dias. Eles aparecem aqui quando você registra
-          uma reclamação coberta pelo decreto do SAC.
-        </p>
+        <div className="mt-6">
+          <EmptyState icon={CalendarCheck}>
+            Nenhum prazo vencido ou a vencer em {days} dias. Eles aparecem aqui quando você registra
+            uma reclamação coberta pelo decreto do SAC.
+          </EmptyState>
+        </div>
       ) : (
-        <div className="mt-8 grid gap-10">
+        <div className="mt-6 grid gap-8">
           <DeadlineGroup title="Vencidos" deadlines={overdue} now={now} />
           <DeadlineGroup title="A vencer" deadlines={upcoming} now={now} />
         </div>
@@ -57,7 +61,7 @@ function DeadlineGroup({ title, deadlines, now }: DeadlineGroupProps) {
 
   return (
     <section>
-      <h2 className="mb-4 text-xl font-bold">
+      <h2 className="mb-3 text-lg font-bold">
         {title} ({deadlines.length})
       </h2>
       <ul className="grid gap-4 md:grid-cols-2">
